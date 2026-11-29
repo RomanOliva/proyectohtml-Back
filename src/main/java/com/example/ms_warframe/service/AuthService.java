@@ -62,6 +62,13 @@ public class AuthService {
         return new AuthDTO(jwtService.crearToken(usuario), usuario.getCorreo(), usuario.getRol().name());
     }
 
+    @Transactional(readOnly = true)
+    public AuthDTO renovar(String correo) {
+        Usuario usuario = usuarioRepository.findByCorreo(correo)
+                .orElseThrow(() -> new CredencialesInvalidasException("Tu sesión no es válida. Inicia sesión."));
+        return new AuthDTO(jwtService.crearToken(usuario), usuario.getCorreo(), usuario.getRol().name());
+    }
+
     @Transactional
     public Usuario crearUsuario(String correo, String password, Rol rol) {
         Usuario usuario = new Usuario();
