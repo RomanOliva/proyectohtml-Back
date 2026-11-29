@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:warframe;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: clave-local-de-desarrollo-minimo-32-caracteres-123456
+  admin:
+    correo: admin@test.cl
+    password: admin123
