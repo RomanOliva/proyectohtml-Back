@@ -50,10 +50,10 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/v1/items/ajuste-masivo").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, ESCRITURA_CATALOGO).hasRole("ADMIN")
                 .requestMatchers("/api/v1/categorias/**").hasRole("ADMIN")
-                .requestMatchers(HttpMethod.GET, "/api/v1/boletas").hasRole("ADMIN")
-                .requestMatchers(HttpMethod.POST, ESCRITURA_CATALOGO).hasAnyRole("ADMIN", "VENDEDOR")
-                .requestMatchers(HttpMethod.PUT, ESCRITURA_CATALOGO).hasAnyRole("ADMIN", "VENDEDOR")
-                .requestMatchers(HttpMethod.PATCH, ESCRITURA_CATALOGO).hasAnyRole("ADMIN", "VENDEDOR")
+                .requestMatchers(HttpMethod.GET, "/api/v1/boletas").hasAnyRole("ADMIN", "VENDEDOR")
+                .requestMatchers(HttpMethod.POST, ESCRITURA_CATALOGO).hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, ESCRITURA_CATALOGO).hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PATCH, ESCRITURA_CATALOGO).hasRole("ADMIN")
                 .anyRequest().authenticated())
             .exceptionHandling(e -> e
                 .authenticationEntryPoint((req, res, ex) -> escribirError(res, 401,
